@@ -588,6 +588,12 @@ var ANS = {"sections":[{"book":"言语","name":"考点一: 意义类文段","pag
     }
     if(window.__teachBound) return;
     window.__teachBound = 1;
+    // 右上角×关闭按钮：initAns()早于DOM就绪执行时拿不到元素，这里在DOM就绪后补绑
+    var closeBtn = $('ansClose');
+    if(closeBtn) closeBtn.onclick = function(e){
+      if(e) e.stopPropagation();
+      var p = $('ansPanel'); if(p) p.classList.remove('on');
+    };
     document.querySelectorAll('#ansTabs .at').forEach(function(b){
       b.onclick = function(){ setTab(b.getAttribute('data-t')); };
     });
